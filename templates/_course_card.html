@@ -1,0 +1,12 @@
+{# Reusable card. Usage: {% include "_course_card.html" with course=c %} #}
+<a class="card lift course-card card-enter" href="{{ course.get_absolute_url }}">
+  <span class="tag">{{ course.tag }}</span>
+  <h3>{{ course.title }}</h3>
+  <p class="summary">{{ course.summary }}</p>
+  <div class="meta">
+    <span class="badge badge--{{ course.level|lower }}">{{ course.level }}</span>
+    <span class="badge">{{ course.category.name }}</span>
+    <span class="badge">{{ course.hours }}h</span>
+  </div>
+  <span class="go">View course <span>→</span></span>
+</a>

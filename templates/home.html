@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-bg"><div class="grid-lines"></div></div>
+  <div class="container hero-inner">
+    <div>
+      <div class="pill"><b>NEW</b> Free courses for everyone</div>
+      <h1>From your first line of code to your <span class="hl">first real project.</span></h1>
+      <p class="lead" style="max-width:540px">Zentrix helps students and beginners learn programming through structured courses, practical skills and projects you can actually show people.</p>
+      <div class="hero-actions">
+        <a href="{% url 'course_list' %}" class="btn btn-primary">Explore courses <span class="arrow">→</span></a>
+        <a href="{% url 'about' %}" class="btn btn-ghost">Our mission</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>{{ course_count }}</strong><span>Courses</span></div>
+        <div class="stat"><strong>{{ paths|length }}</strong><span>Learning paths</span></div>
+        <div class="stat"><strong>100%</strong><span>Free to start</span></div>
+      </div>
+    </div>
+    <div class="code-window" aria-hidden="true">
+      <div class="code-window-bar"><i></i><i></i><i></i><span>journey.py</span></div>
+      <pre id="typed-code"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">How Zentrix works</span><h2>Three steps to becoming a developer</h2></div>
+    <div class="grid grid-3">
+      <div class="card lift reveal c-blue"><div class="icon-box">01</div><h3>Learn</h3><p>Follow structured courses that start from zero and build up one concept at a time.</p></div>
+      <div class="card lift reveal" style="--d:.1s"><div class="icon-box">02</div><h3>Build</h3><p>Practise every skill with hands-on exercises and projects, not just theory.</p></div>
+      <div class="card lift reveal c-violet" style="--d:.2s"><div class="icon-box">03</div><h3>Innovate</h3><p>Turn your own ideas into real, working projects and grow a portfolio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Start here</span><h2>Popular beginner courses</h2>
+      <p class="muted">New to coding? These courses assume no experience at all.</p></div>
+    <div class="grid grid-3">
+      {% for course in featured %}{% include "_course_card.html" %}
+      {% empty %}<p class="empty">No featured courses yet. Add some in the admin panel.</p>{% endfor %}
+    </div>
+    <p style="margin-top:32px"><a href="{% url 'course_list' %}" class="btn btn-ghost">View all courses <span class="arrow">→</span></a></p>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Learning paths</span><h2>Not sure where to begin? Follow a path.</h2>
+      <p class="muted">Each path lists courses in the best order to learn them.</p></div>
+    <div class="grid grid-3">
+      {% for p in paths %}
+      <div class="card lift path reveal {{ p.color }}" style="--d:{{ forloop.counter0 }}s">
+        <div class="icon-box">{{ p.icon }}</div>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.blurb }}</p>
+        <ol class="path-steps">
+          {% for c in p.courses %}<li><span>{{ forloop.counter }}</span><a href="{{ c.get_absolute_url }}">{{ c.title }}</a></li>{% endfor %}
+        </ol>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Who it's for</span><h2>Built for anyone who wants to build</h2></div>
+    <div class="grid grid-4">
+      <div class="card lift reveal"><div class="icon-box">🎓</div><h3>Students</h3><p>Learn tech skills alongside school or university.</p></div>
+      <div class="card lift reveal" style="--d:.08s"><div class="icon-box">🌱</div><h3>Beginners</h3><p>Start from zero — no prior coding experience needed.</p></div>
+      <div class="card lift reveal" style="--d:.16s"><div class="icon-box">💼</div><h3>Aspiring developers</h3><p>Prepare for careers in frontend, backend and IT.</p></div>
+      <div class="card lift reveal" style="--d:.24s"><div class="icon-box">⚡</div><h3>Enthusiasts</h3><p>Explore new technologies and build fun things.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="roadmap">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Roadmap</span><h2>Where Zentrix is heading</h2>
+      <p class="muted">We're building in public, one phase at a time.</p></div>
+    <div class="grid grid-4 roadmap">
+      <div class="card phase current reveal"><span class="status">LIVE</span><span class="phase-num">PHASE 1</span><h3>Public website</h3>
+        <ul><li>Course catalog</li><li>Course details</li><li>About &amp; contact</li><li>Mobile design</li></ul><div class="progress"><span style="--w:100%"></span></div></div>
+      <div class="card phase reveal" style="--d:.1s"><span class="phase-num">PHASE 2</span><h3>Accounts</h3>
+        <ul><li>Sign up &amp; login</li><li>Student profiles</li><li>Enrollment</li><li>Progress tracking</li></ul><div class="progress"><span style="--w:10%"></span></div></div>
+      <div class="card phase reveal" style="--d:.2s"><span class="phase-num">PHASE 3</span><h3>Learning system</h3>
+        <ul><li>Lessons</li><li>Coding exercises</li><li>Quizzes</li><li>Certificates</li></ul><div class="progress"><span style="--w:0%"></span></div></div>
+      <div class="card phase reveal" style="--d:.3s"><span class="phase-num">PHASE 4</span><h3>Community</h3>
+        <ul><li>Portfolios</li><li>Discussions</li><li>Project sharing</li><li>AI assistant</li></ul><div class="progress"><span style="--w:0%"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head center reveal"><span class="eyebrow">FAQ</span><h2>Common questions</h2></div>
+    <div class="faq reveal">
+      <details><summary>Is Zentrix really free?</summary><div class="answer">Yes. Our first courses are free while we grow the community.</div></details>
+      <details><summary>Do I need any experience?</summary><div class="answer">No. The beginner courses start from zero and explain every concept step by step.</div></details>
+      <details><summary>Where should I start?</summary><div class="answer">Pick a learning path above. If you're unsure, start with HTML Foundations.</div></details>
+      <details><summary>When can I create an account?</summary><div class="answer">Accounts, enrollment and progress tracking are planned for the next phase.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta reveal">
+      <h2>Ready to write your first line of code?</h2>
+      <p>Every course on Zentrix is free while we grow. Pick one and start learning today.</p>
+      <a href="{% url 'course_list' %}" class="btn btn-primary">Browse courses <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

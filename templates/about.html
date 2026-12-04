@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}About — Zentrix{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="hero-bg"><div class="grid-lines"></div></div>
+  <div class="container">
+    <span class="eyebrow">About Zentrix</span>
+    <h1>Helping beginners become capable developers</h1>
+    <p>Zentrix is a technology learning and development platform: part online school, part programming community, part project workshop.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="reveal"><span class="eyebrow">Our mission</span><h2>Technology education that's accessible, practical and engaging</h2></div>
+    <div class="reveal" style="--d:.1s">
+      <p class="lead" style="color:var(--text)">We help people learn programming, develop real-world skills, and turn their ideas into meaningful projects.</p>
+      <p class="muted">Too many people give up on coding because tutorials feel disconnected from anything real. Zentrix pairs structured lessons with hands-on building, so every concept you learn ends up in something you made.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">What we believe</span><h2>Our values</h2></div>
+    <div class="grid grid-3">
+      <div class="card lift reveal c-blue"><div class="icon-box">A</div><h3>Accessible</h3><p>Learning to code shouldn't depend on money or background. Our core learning resources are free.</p></div>
+      <div class="card lift reveal" style="--d:.1s"><div class="icon-box">P</div><h3>Practical</h3><p>We teach the skills developers actually use, through exercises and real projects.</p></div>
+      <div class="card lift reveal c-violet" style="--d:.2s"><div class="icon-box">E</div><h3>Engaging</h3><p>Clear explanations, quick wins and a community that keeps you motivated.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Built with</span><h2>The technology behind Zentrix</h2>
+      <p class="muted">Zentrix runs on the same stack it teaches.</p></div>
+    <div class="grid grid-4">
+      <div class="card lift reveal"><div class="icon-box">Py</div><h3>Python</h3><p>Backend language</p></div>
+      <div class="card lift reveal" style="--d:.08s"><div class="icon-box">dj</div><h3>Django</h3><p>Backend framework</p></div>
+      <div class="card lift reveal" style="--d:.16s"><div class="icon-box">SQL</div><h3>SQLite / MySQL</h3><p>Database</p></div>
+      <div class="card lift reveal" style="--d:.24s"><div class="icon-box">git</div><h3>Git &amp; GitHub</h3><p>Version control</p></div>
+      <div class="card lift reveal"><div class="icon-box">&lt;/&gt;</div><h3>HTML</h3><p>Page structure</p></div>
+      <div class="card lift reveal" style="--d:.08s"><div class="icon-box">{ }</div><h3>CSS</h3><p>Design</p></div>
+      <div class="card lift reveal" style="--d:.16s"><div class="icon-box">JS</div><h3>JavaScript</h3><p>Small interactive touches</p></div>
+      <div class="card lift reveal" style="--d:.24s"><div class="icon-box">☁</div><h3>Deployment</h3><p>Putting Zentrix online</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta reveal">
+      <h2>Want to be part of it?</h2>
+      <p>Whether you want to learn, teach or partner with us, we'd love to hear from you.</p>
+      <a href="{% url 'contact' %}" class="btn btn-primary">Get in touch <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}
