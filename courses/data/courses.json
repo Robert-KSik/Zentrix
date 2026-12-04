@@ -1,0 +1,243 @@
+[
+  {
+    "id": "html-foundations",
+    "tag": "</>",
+    "title": "HTML Foundations",
+    "category": "Frontend",
+    "level": "Beginner",
+    "hours": 6,
+    "lessons": 12,
+    "summary": "Learn how web pages are structured and build your first page from scratch.",
+    "description": "Every website starts with HTML. In this course you'll learn the building blocks of the web — elements, attributes, links, images, lists, tables and forms — and finish by building and publishing a personal profile page.",
+    "outcomes": [
+      "Understand how browsers read HTML documents",
+      "Use semantic elements like header, nav, main and footer",
+      "Build accessible forms, tables and lists",
+      "Publish a complete personal web page"
+    ],
+    "syllabus": [
+      "How the web works",
+      "Your first HTML file",
+      "Text, headings and links",
+      "Images and media",
+      "Lists and tables",
+      "Forms and inputs",
+      "Semantic HTML and accessibility",
+      "Project: personal profile page"
+    ]
+  },
+  {
+    "id": "css-design",
+    "tag": "{ }",
+    "title": "CSS & Responsive Design",
+    "category": "Frontend",
+    "level": "Beginner",
+    "hours": 10,
+    "lessons": 16,
+    "summary": "Style websites with colors, layouts, Flexbox, Grid and mobile-first design.",
+    "description": "Turn plain HTML into something people enjoy using. You'll learn selectors, the box model, typography, Flexbox, CSS Grid and media queries, then design a responsive landing page that works on every screen size.",
+    "outcomes": [
+      "Apply styles with selectors, classes and the cascade",
+      "Master the box model, spacing and typography",
+      "Build layouts with Flexbox and CSS Grid",
+      "Make any page responsive with media queries"
+    ],
+    "syllabus": [
+      "Selectors and the cascade",
+      "Colors, fonts and units",
+      "The box model",
+      "Flexbox layouts",
+      "CSS Grid layouts",
+      "Responsive and mobile-first design",
+      "CSS variables and theming",
+      "Project: responsive landing page"
+    ]
+  },
+  {
+    "id": "javascript-essentials",
+    "tag": "JS",
+    "title": "JavaScript Essentials",
+    "category": "Frontend",
+    "level": "Beginner",
+    "hours": 14,
+    "lessons": 20,
+    "summary": "Add logic and interactivity to websites with the language of the web.",
+    "description": "JavaScript makes websites interactive. Learn variables, functions, arrays, objects, events and the DOM, then build a working to-do app and a searchable list — the same techniques used on this very website.",
+    "outcomes": [
+      "Write programs with variables, conditions and loops",
+      "Organise code with functions, arrays and objects",
+      "Update pages dynamically with the DOM",
+      "Handle user events and form input"
+    ],
+    "syllabus": [
+      "Values, variables and types",
+      "Conditions and loops",
+      "Functions",
+      "Arrays and objects",
+      "The DOM",
+      "Events and user input",
+      "Fetching data from APIs",
+      "Project: to-do app"
+    ]
+  },
+  {
+    "id": "python-beginners",
+    "tag": "Py",
+    "title": "Python for Beginners",
+    "category": "Backend",
+    "level": "Beginner",
+    "hours": 12,
+    "lessons": 18,
+    "summary": "Start programming with Python — clear, powerful and beginner friendly.",
+    "description": "Python is one of the best first languages. You'll learn to think like a programmer: solving problems step by step with variables, loops, functions and data structures, and finish by building a command-line quiz game.",
+    "outcomes": [
+      "Write and run Python programs",
+      "Use lists, dictionaries and loops to work with data",
+      "Break problems into reusable functions",
+      "Read and write files"
+    ],
+    "syllabus": [
+      "Installing Python and your first script",
+      "Variables and data types",
+      "Conditions and loops",
+      "Functions",
+      "Lists, tuples and dictionaries",
+      "Working with files",
+      "Errors and debugging",
+      "Project: quiz game"
+    ]
+  },
+  {
+    "id": "git-github",
+    "tag": "git",
+    "title": "Git & GitHub",
+    "category": "Tools",
+    "level": "Beginner",
+    "hours": 4,
+    "lessons": 8,
+    "summary": "Track your code, collaborate with others and share your projects.",
+    "description": "Every professional developer uses version control. Learn how to save snapshots of your work with Git, use branches safely, and collaborate on GitHub with pull requests.",
+    "outcomes": [
+      "Initialise repositories and make commits",
+      "Use branches and merge changes",
+      "Push projects to GitHub",
+      "Collaborate with pull requests"
+    ],
+    "syllabus": [
+      "Why version control?",
+      "Commits and history",
+      "Branches and merging",
+      "GitHub and remotes",
+      "Pull requests and code review",
+      "Project: publish your portfolio repo"
+    ]
+  },
+  {
+    "id": "sql-databases",
+    "tag": "SQL",
+    "title": "SQL & Databases",
+    "category": "Backend",
+    "level": "Intermediate",
+    "hours": 8,
+    "lessons": 14,
+    "summary": "Store, query and organise data with relational databases.",
+    "description": "Almost every app needs to store data. Learn how relational databases work, design tables, and write SQL queries to create, read, update and delete data — including joins and aggregations.",
+    "outcomes": [
+      "Design tables with keys and relationships",
+      "Write SELECT, INSERT, UPDATE and DELETE queries",
+      "Combine data with JOINs",
+      "Summarise data with GROUP BY"
+    ],
+    "syllabus": [
+      "What is a database?",
+      "Tables, rows and columns",
+      "Querying with SELECT",
+      "Filtering and sorting",
+      "Inserting and updating data",
+      "Joins",
+      "Aggregations",
+      "Project: course enrollment database"
+    ]
+  },
+  {
+    "id": "flask-web-apps",
+    "tag": "API",
+    "title": "Building Web Apps with Flask",
+    "category": "Backend",
+    "level": "Intermediate",
+    "hours": 12,
+    "lessons": 16,
+    "summary": "Create real web applications with Python, Flask and a database.",
+    "description": "Bring frontend and backend together. Build routes, templates, forms and a database-backed app with Flask, add user login, and deploy it online so anyone can use it.",
+    "outcomes": [
+      "Build routes and render HTML templates",
+      "Handle forms and validate input",
+      "Connect Flask to a SQL database",
+      "Add authentication and deploy your app"
+    ],
+    "syllabus": [
+      "How web servers work",
+      "Your first Flask app",
+      "Routes and templates",
+      "Forms and validation",
+      "Databases with SQLAlchemy",
+      "User accounts and login",
+      "Building a JSON API",
+      "Project: deploy a full web app"
+    ]
+  },
+  {
+    "id": "problem-solving",
+    "tag": "f(x)",
+    "title": "Problem Solving & Algorithms",
+    "category": "Computer Science",
+    "level": "Intermediate",
+    "hours": 10,
+    "lessons": 15,
+    "summary": "Think like an engineer: break down problems and write efficient code.",
+    "description": "Learn how to approach programming problems methodically. Study common data structures and algorithms — searching, sorting, recursion — and understand how to measure the efficiency of your code.",
+    "outcomes": [
+      "Break complex problems into smaller steps",
+      "Use arrays, stacks, queues and hash maps",
+      "Implement searching and sorting algorithms",
+      "Reason about efficiency with Big-O notation"
+    ],
+    "syllabus": [
+      "Problem-solving strategies",
+      "Big-O notation",
+      "Arrays and strings",
+      "Stacks and queues",
+      "Hash maps",
+      "Recursion",
+      "Searching and sorting",
+      "Practice challenges"
+    ]
+  },
+  {
+    "id": "fullstack-project",
+    "tag": "★",
+    "title": "Full-Stack Capstone Project",
+    "category": "Projects",
+    "level": "Advanced",
+    "hours": 20,
+    "lessons": 10,
+    "summary": "Plan, build and launch a complete project for your portfolio.",
+    "description": "Put everything together. Choose a real-world idea, plan its features, design the database, build the frontend and backend, and launch it online. You'll finish with a portfolio project you can show to employers.",
+    "outcomes": [
+      "Plan features and break work into milestones",
+      "Design a database and API for your idea",
+      "Build a responsive frontend connected to a backend",
+      "Deploy and present a finished portfolio project"
+    ],
+    "syllabus": [
+      "Choosing and scoping your idea",
+      "Planning features and milestones",
+      "Database and API design",
+      "Building the backend",
+      "Building the frontend",
+      "Testing and debugging",
+      "Deployment",
+      "Presenting your project"
+    ]
+  }
+]
