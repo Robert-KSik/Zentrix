@@ -105,8 +105,9 @@ class Instructor(models.Model):
     name = models.CharField(max_length=80)
     bio = models.TextField()
     email = models.EmailField()
+    phone = models.CharField(max_length=20, blank=True)
     is_active = models.BooleanField(default=True)
-    phone = models.CharField(max_length=20 , blank = True)
+    joined_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.name
