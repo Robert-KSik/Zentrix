@@ -39,4 +39,7 @@ class ContactMessageAdmin(admin.ModelAdmin):
     list_editable = ("is_read",)
     readonly_fields = ("name", "email", "topic", "message", "created_at")
 
-admin.site.register(Instructor)
+@admin.register(Instructor)
+class InstructorAdmin(admin.ModelAdmin):
+    list_display = ("name", "email", "is_active", "joined_at")
+    readonly_fields = ("joined_at",)
