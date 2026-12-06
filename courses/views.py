@@ -8,6 +8,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import ContactForm
 from .models import Category, Course
+from django.core.paginator import Paginator 
 
 # Learning paths: lists of course slugs, in learning order.
 PATHS = [
@@ -62,15 +63,24 @@ def course_list(request):
     if category:
         courses = courses.filter(category__slug=category)
 
+        # Split the results into pages of 6
+    paginator = Paginator(courses, 6)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    # Keep the current filters in the Next/Previous links (but drop the old page number)
+    params = request.GET.copy()
+    params.pop("page", None)
+
     return render(request, "course_list.html", {
-        "courses": courses,
+        "courses": page_obj,
+        "page_obj": page_obj,
+        "querystring": params.urlencode(),
         "categories": Category.objects.all(),
         "levels": [value for value, _ in Course.LEVELS],
         "q": q,
         "selected_level": level,
         "selected_category": category,
     })
-
 
 def course_detail(request, slug):
     course = get_object_or_404(

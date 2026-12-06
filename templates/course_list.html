@@ -30,11 +30,23 @@
       {% if q or selected_level or selected_category %}<a href="{% url 'course_list' %}" class="btn btn-ghost">Clear</a>{% endif %}
     </form>
 
-    <p class="result-count" style="margin-top:22px">{{ courses|length }} course{{ courses|length|pluralize }} found</p>
+    <p class="result-count" style="margin-top:22px">{{ page_obj.paginator.count }} course{{ page_obj.paginator.count|pluralize }} found</p>
     <div class="grid grid-3">
       {% for course in courses %}{% include "_course_card.html" %}
       {% empty %}<p class="empty">No courses match your search. Try another keyword or filter.</p>{% endfor %}
     </div>
+
+    {% if page_obj.has_other_pages %}
+    <nav class="pager" aria-label="Pagination">
+      {% if page_obj.has_previous %}
+        <a class="btn btn-ghost" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">← Previous</a>
+      {% endif %}
+      <span class="muted mono">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a class="btn btn-ghost" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">Next →</a>
+      {% endif %}
+    </nav>
+    {% endif %}
   </div>
 </section>
 {% endblock %}
