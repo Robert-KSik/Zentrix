@@ -4,7 +4,7 @@ Add, edit and delete courses without writing any code.
 """
 from django.contrib import admin
 
-from .models import Category, ContactMessage, Course, Outcome, SyllabusItem
+from .models import Category, ContactMessage, Course, Outcome, SyllabusItem, Instructor
 
 
 class OutcomeInline(admin.TabularInline):
@@ -38,3 +38,5 @@ class ContactMessageAdmin(admin.ModelAdmin):
     list_filter = ("topic", "is_read")
     list_editable = ("is_read",)
     readonly_fields = ("name", "email", "topic", "message", "created_at")
+
+admin.site.register(Instructor)

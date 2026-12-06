@@ -100,3 +100,13 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.name} — {self.topic}"
+
+class Instructor(models.Model):
+    name = models.CharField(max_length=80)
+    bio = models.TextField()
+    email = models.EmailField()
+    is_active = models.BooleanField(default=True)
+    phone = models.CharField(max_length=20 , blank = True)
+
+    def __str__(self):
+        return self.name
