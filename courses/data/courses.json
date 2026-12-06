@@ -239,5 +239,31 @@
       "Deployment",
       "Presenting your project"
     ]
+  },
+    {
+    "id": "django-basics",
+    "tag": "dj",
+    "title": "Django for Beginners",
+    "category": "Backend",
+    "level": "Beginner",
+    "hours": 10,
+    "lessons": 14,
+    "summary": "Build your first database-backed website with Python and Django.",
+    "description": "Learn how Django projects are structured. You'll create models, views, URLs and templates, use the admin panel, and build a small app from scratch.",
+    "outcomes": [
+      "Understand the Django request and response cycle",
+      "Create models and run migrations",
+      "Build views, URLs and templates",
+      "Manage data with the admin panel"
+    ],
+    "syllabus": [
+      "Installing Django and starting a project",
+      "Apps, URLs and views",
+      "Templates",
+      "Models and migrations",
+      "The admin panel",
+      "Forms",
+      "Project: a small blog"
+    ]
   }
 ]
