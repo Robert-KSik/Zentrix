@@ -26,6 +26,9 @@
           <dt>Level</dt><dd>{{ course.level }}</dd>
           <dt>Duration</dt><dd>{{ course.hours }} hours</dd>
           <dt>Lessons</dt><dd>{{ course.lesson_count }}</dd>
+          {% if course.instructor %}
+          <dt>Instructor</dt><dd>{{ course.instructor.name }}</dd>
+          {% endif %}
           <dt>Price</dt><dd style="color:var(--accent)">Free</dd>
         </dl>
         <button class="btn btn-primary btn-block" type="button" data-toast="Enrollment opens with user accounts in the next phase.">Enroll — coming soon</button>

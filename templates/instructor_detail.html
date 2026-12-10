@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ instructor.name }} — Zentrix{% endblock %}
+{% block content %}
+<section class="section" style="padding-top:56px">
+  <div class="container">
+    <p class="breadcrumb"><a href="{% url 'instructor_list' %}">Instructors</a> / {{ instructor.name }}</p>
+    <h1>{{ instructor.name }}</h1>
+    <p class="lead">{{ instructor.bio }}</p>
+    <p class="muted">Contact: <a href="mailto:{{ instructor.email }}">{{ instructor.email }}</a></p>
+
+    <h2 style="margin-top:40px">Courses taught</h2>
+    <div class="grid grid-3" style="margin-top:24px">
+      {% for course in instructor.courses.all %}
+        {% include "_course_card.html" %}
+      {% empty %}
+        <p class="empty">No courses yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

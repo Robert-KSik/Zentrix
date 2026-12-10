@@ -7,7 +7,7 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import ContactForm
-from .models import Category, Course
+from .models import Category, Course, Instructor
 from django.core.paginator import Paginator 
 
 # Learning paths: lists of course slugs, in learning order.
@@ -63,7 +63,7 @@ def course_list(request):
     if category:
         courses = courses.filter(category__slug=category)
 
-        # Split the results into pages of 6
+    # Split the results into pages of 6
     paginator = Paginator(courses, 6)
     page_obj = paginator.get_page(request.GET.get("page"))
 
@@ -110,3 +110,12 @@ def contact(request):
     else:
         form = ContactForm()
     return render(request, "contact.html", {"form": form})
+
+
+def instructor_list(request):
+    instructors = Instructor.objects.filter(is_active=True)
+    return render(request, "instructor_list.html", {"instructors": instructors})
+
+def instructor_detail(request, pk):
+    instructor = get_object_or_404(Instructor, pk=pk, is_active=True)
+    return render(request, "instructor_detail.html", {"instructor": instructor})

@@ -9,4 +9,6 @@ urlpatterns = [
     path("courses/<slug:slug>/", views.course_detail, name="course_detail"),
     path("about/", views.about, name="about"),
     path("contact/", views.contact, name="contact"),
+    path("instructors/", views.instructor_list, name="instructor_list"),
+    path("instructors/<int:pk>/", views.instructor_detail, name="instructor_detail"),
 ]

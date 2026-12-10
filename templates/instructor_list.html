@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Instructors — Zentrix{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <span class="eyebrow">Our team</span>
+    <h1>Meet the instructors</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-3">
+    {% for instructor in instructors %}
+    <div class="card lift">
+      <div class="icon-box">{{ instructor.name|slice:":1" }}</div>
+      <h3><a href="{% url 'instructor_detail' instructor.pk %}">{{ instructor.name }}</a></h3>
+      <p>{{ instructor.bio }}</p>
+      <p class="note">Teaches {{ instructor.courses.count }} course{{ instructor.courses.count|pluralize }}</p>
+    </div>
+    {% empty %}
+    <p class="empty">No instructors yet. Add some in the admin panel.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

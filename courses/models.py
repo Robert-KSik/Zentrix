@@ -35,6 +35,13 @@ class Course(models.Model):
     tag = models.CharField(max_length=6, help_text="Short icon text, e.g. JS or </>")
     title = models.CharField(max_length=120)
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="courses")
+    instructor = models.ForeignKey(
+        "Instructor",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="courses",
+    )
     level = models.CharField(max_length=20, choices=LEVELS, default="Beginner")
     hours = models.PositiveIntegerField(default=1)
     lesson_count = models.PositiveIntegerField(default=1)
@@ -101,6 +108,7 @@ class ContactMessage(models.Model):
     def __str__(self):
         return f"{self.name} — {self.topic}"
 
+
 class Instructor(models.Model):
     name = models.CharField(max_length=80)
     bio = models.TextField()
@@ -111,3 +119,4 @@ class Instructor(models.Model):
 
     def __str__(self):
         return self.name
+
